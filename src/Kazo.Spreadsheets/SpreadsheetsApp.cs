@@ -47,7 +47,7 @@ public sealed class SpreadsheetsApp : AppDefinition
 
     /// <inheritdoc />
     /// <remarks>The tag that publishes to the Kazo OS Store must be v + this version.</remarks>
-    public override string Version => "0.2.1";
+    public override string Version => "0.2.2";
 
     /// <inheritdoc />
     /// <remarks>
@@ -86,7 +86,11 @@ public sealed class SpreadsheetsApp : AppDefinition
 
     /// <inheritdoc />
     public override IReadOnlyList<AssetManifest> Assets =>
-        [new("icons/app.svg", AssetKind.Image, new string('0', 64), "app-icon")];
+        [
+            new("icons/app.svg", AssetKind.Image, new string('0', 64), "app-icon"),
+            // Document icons of the formats this app opens by default (Kazo OS ADR 0293).
+            .. SpreadsheetFormats.FileHandlers.Select(handler => handler.Icon).OfType<string>().Select(icon => new AssetManifest(icon, AssetKind.Image, new string('0', 64), "file-icon")),
+        ];
 
     /// <inheritdoc />
     /// <remarks>

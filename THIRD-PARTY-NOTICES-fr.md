@@ -4,7 +4,7 @@
 
 Kazo Spreadsheets est sous licence MIT ([LICENSE](LICENSE)). Son code C#, sa page d'iframe
 (`src/Kazo.Spreadsheets/wwwroot/host/`) et son icône (`src/Kazo.Spreadsheets/wwwroot/icons/app.svg`,
-`store/icon.png`) sont l'œuvre de ce dépôt. Le proxy d'iframe qu'il utilise (`craft-proxy.js`)
+`store/icon.png`, icônes de document `src/Kazo.Spreadsheets/wwwroot/icons/files/`) sont l'œuvre de ce dépôt. Le proxy d'iframe qu'il utilise (`craft-proxy.js`)
 appartient à Kazo OS (`Kazo.Os.AppSdk.Craft`, MIT).
 
 Il embarque une seule œuvre tierce, **GridCraft**, qui apporte ses propres éléments tiers.
