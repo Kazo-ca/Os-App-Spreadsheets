@@ -23,14 +23,14 @@ public static class SpreadsheetFormats
     public static CraftDocumentFormats Formats { get; } = new(
     [
         // Default app (open and edit): the workbooks and the delimited text files (Q2 = A).
-        new(".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", IsDefault: true, IsCopy: false),
-        new(".xlsm", "application/vnd.ms-excel.sheet.macroEnabled.12", IsDefault: true, IsCopy: false),
-        new(".xlsb", "application/vnd.ms-excel.sheet.binary.macroEnabled.12", IsDefault: true, IsCopy: false),
-        new(".xls", "application/vnd.ms-excel", IsDefault: true, IsCopy: false),
-        new(".ods", "application/vnd.oasis.opendocument.spreadsheet", IsDefault: true, IsCopy: false),
-        new(".slk", "application/x-sylk", IsDefault: true, IsCopy: false),
-        new(".csv", "text/csv", IsDefault: true, IsCopy: false),
-        new(".tsv", "text/tab-separated-values", IsDefault: true, IsCopy: false),
+        new(".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", IsDefault: true, IsCopy: false) { Icon = "icons/files/xlsx.svg" },
+        new(".xlsm", "application/vnd.ms-excel.sheet.macroEnabled.12", IsDefault: true, IsCopy: false) { Icon = "icons/files/xlsm.svg" },
+        new(".xlsb", "application/vnd.ms-excel.sheet.binary.macroEnabled.12", IsDefault: true, IsCopy: false) { Icon = "icons/files/xlsb.svg" },
+        new(".xls", "application/vnd.ms-excel", IsDefault: true, IsCopy: false) { Icon = "icons/files/xls.svg" },
+        new(".ods", "application/vnd.oasis.opendocument.spreadsheet", IsDefault: true, IsCopy: false) { Icon = "icons/files/ods.svg" },
+        new(".slk", "application/x-sylk", IsDefault: true, IsCopy: false) { Icon = "icons/files/slk.svg" },
+        new(".csv", "text/csv", IsDefault: true, IsCopy: false) { Icon = "icons/files/csv.svg" },
+        new(".tsv", "text/tab-separated-values", IsDefault: true, IsCopy: false) { Icon = "icons/files/tsv.svg" },
 
         // "Open with" only: the OS editor stays their app.
         new(".txt", "text/plain", IsDefault: false, IsCopy: false),
