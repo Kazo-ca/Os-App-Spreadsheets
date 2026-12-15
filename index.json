@@ -2,6 +2,11 @@
   "appId": "ca.kazo.spreadsheets",
   "versions": [
     {
+      "version": "0.2.4-beta.1",
+      "path": "0.2.4-beta.1/ca.kazo.spreadsheets-0.2.4-beta.1.kazoapp",
+      "sha256": "8f8b28b6103313a9b2315c4254fcd6747187e471987370a803c46a6e29fa1672"
+    },
+    {
       "version": "0.2.3",
       "path": "0.2.3/ca.kazo.spreadsheets-0.2.3.kazoapp",
       "sha256": "a8e38e70234a7805a4a8a432a6c4c4b79c06b5325ea536e944909ff20a4822ce"
