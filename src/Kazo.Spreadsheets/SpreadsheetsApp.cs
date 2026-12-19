@@ -47,7 +47,7 @@ public sealed class SpreadsheetsApp : AppDefinition
 
     /// <inheritdoc />
     /// <remarks>The tag that publishes to the Kazo OS Store must be v + this version.</remarks>
-    public override string Version => "0.2.3";
+    public override string Version => "0.2.4";
 
     /// <inheritdoc />
     /// <remarks>
@@ -96,9 +96,11 @@ public sealed class SpreadsheetsApp : AppDefinition
     /// <remarks>
     /// Sizes are the outer size of the OS window (title bar included): 1100 × 760 by default, room
     /// for GridCraft's ribbon and about a dozen columns; at least GridCraft's minimum plus the frame.
-    /// The window stays on its screen (ADR 0263 of Kazo OS, issue #4): moving it to another screen
-    /// moves it into another browser document, which reloads GridCraft's iframe and loses the
-    /// workbooks it holds.
+    /// The window restarts to change screen (<see cref="WindowOptions.ScreenChange"/> is
+    /// <see cref="WindowScreenChange.Restart"/>, Kazo OS ADR 0295): another screen, or the computer's
+    /// desktop (ADR 0294), is another browser document, where GridCraft's iframe would reload. Kazo OS
+    /// warns that unsaved work is lost, closes the app and starts it again there with its last
+    /// opened file. Needs Kazo OS 3.8.0.
     /// </remarks>
     public override WindowOptions? Window => new()
     {
@@ -106,7 +108,7 @@ public sealed class SpreadsheetsApp : AppDefinition
         DefaultHeight = 760,
         MinWidth = ContentMinWidth + WindowChromeWidth,
         MinHeight = ContentMinHeight + WindowChromeHeight,
-        CanChangeScreen = false,
+        ScreenChange = WindowScreenChange.Restart,
     };
 
     // Borders and title bar of an OS window (the tallest title bar of the Kazo OS themes, 2.35rem).

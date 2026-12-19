@@ -221,7 +221,9 @@ Kazo OS 3.3.3 (module `Kazo.Os.AppSdk.Craft` et ADR 0263) est publiée sur nuget
   `KAZOOS_BRANCH` et `KazoOsUseSource` retirés, le script de vérification ne connaît plus que
   l'étiquette. Le manifeste demande le SDK 3.3.3 (`sdkCompatibility.minimumVersion`).
 - **`canChangeScreen: false`** (issue #4) : passer sur un autre écran recharge l'iframe et perd les
-  classeurs.
+  classeurs. Depuis 0.2.4 (2026-12-19, issue #22) : `screenChange: "restart"` remplace
+  `canChangeScreen: false` (ADR 0295 de Kazo OS, Kazo OS 3.8.0) : l'app change d'écran ou sort sur le
+  bureau de l'ordinateur en redémarrant, après un avertissement, et rouvre son dernier fichier.
 - **Fiche du Store** fr et en (`store/`), qui crédite GridCraft de l'équipe ArtCraft et donne les
   limites connues ; icône `store/icon.png` rendue depuis `wwwroot/icons/app.svg` (aucun logo
   ArtCraft) ; trois captures prises dans le Kazo OS 3.3.3 publié avec les classeurs d'exemple de
