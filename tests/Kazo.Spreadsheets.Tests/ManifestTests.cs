@@ -32,8 +32,10 @@ public sealed class ManifestTests
         Assert.Equal(760, window.DefaultHeight);
         Assert.Equal(760, window.MinWidth);
         Assert.Equal(480, window.MinHeight);
-        // Another screen is another browser document: GridCraft's iframe would reload (issue #4).
-        Assert.False(window.CanChangeScreen);
+        // Kazo OS ADR 0295: another screen or the computer's desktop is another document, where the
+        // iframe would reload, so Kazo OS warns, closes the app and starts it again there.
+        Assert.True(window.CanChangeScreen);
+        Assert.Equal(WindowScreenChange.Restart, window.ScreenChange);
     }
 
     [Fact]

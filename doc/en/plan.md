@@ -215,7 +215,9 @@ Kazo OS 3.3.3 (the `Kazo.Os.AppSdk.Craft` module and ADR 0263) is on nuget.org.
   `KAZOOS_BRANCH` and `KazoOsUseSource` removed, the check script only knows the tag. The manifest
   asks for SDK 3.3.3 (`sdkCompatibility.minimumVersion`).
 - **`canChangeScreen: false`** (issue #4): moving to another screen reloads the iframe and loses
-  the workbooks.
+  the workbooks. Since 0.2.4 (2026-12-19, issue #22): `screenChange: "restart"` replaces
+  `canChangeScreen: false` (Kazo OS ADR 0295, Kazo OS 3.8.0): the app changes screen or goes out to
+  the computer's desktop by restarting, after a warning, and opens its last file again.
 - **Store listing** fr and en (`store/`), crediting GridCraft by the ArtCraft team with the known
   limits; icon `store/icon.png` rendered from `wwwroot/icons/app.svg` (no ArtCraft logo); three
   screenshots taken in the published Kazo OS 3.3.3 with GridCraft's sample workbooks (`sales`,
